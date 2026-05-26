@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monochrome Cafe</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #f4f4f2;
+            --gray-100: #e6e6e4;
+            --gray-300: #b2b2b0;
+            --gray-500: #6e6e6c;
+            --gray-700: #3a3a38;
+            --gray-900: #1c1c1a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        .sans { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.75rem 3rem;
+            mix-blend-mode: difference;
+        }
+
+        .nav-logo {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+        .nav-links a {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover { opacity: 0.45; }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--black);
+            display: grid;
+            grid-template-columns: 55% 45%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 9rem 4rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-title {
+            font-size: clamp(4.5rem, 9vw, 9rem);
+            font-weight: 300;
+            line-height: 0.92;
+            color: var(--white);
+            letter-spacing: -0.03em;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gray-300);
+        }
+
+        .hero-body {
+            margin-top: 3.5rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            letter-spacing: 0.08em;
+            line-height: 1.9;
+            max-width: 300px;
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.2rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-700);
+            padding-bottom: 0.5rem;
+            width: fit-content;
+            transition: border-color 0.35s, gap 0.35s;
+        }
+        .hero-cta:hover { border-color: var(--white); gap: 1.8rem; }
+        .hero-cta::after { content: '→'; font-size: 1rem; letter-spacing: 0; }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.05);
+            transform: scale(1.04);
+            transition: transform 10s ease;
+        }
+        .hero-right:hover img { transform: scale(1.0); }
+
+        .hero-right-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--black) 0%, transparent 35%);
+            z-index: 1;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 5;
+        }
+        .hero-scroll-label {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.5rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+            writing-mode: vertical-rl;
+        }
+        .hero-scroll-line {
+            width: 1px;
+            height: 56px;
+            background: linear-gradient(to bottom, var(--gray-700), transparent);
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(0.65); }
+        }
+
+        /* ── Ticker ── */
+        .ticker {
+            background: var(--black);
+            padding: 1.4rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 1px solid var(--gray-900);
+        }
+        .ticker-track {
+            display: inline-flex;
+            animation: ticker 22s linear infinite;
+        }
+        .ticker-item {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+            padding: 0 3rem;
+        }
+        .ticker-sep { color: var(--gray-900); }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ── Philosophy ── */
+        .philosophy {
+            background: var(--white);
+            padding: 9rem 3rem;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .philosophy-label {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            padding-top: 0.6rem;
+        }
+
+        .philosophy-text {
+            font-size: clamp(1.9rem, 3.5vw, 3.4rem);
+            font-weight: 300;
+            line-height: 1.28;
+            color: var(--black);
+            letter-spacing: -0.015em;
+        }
+        .philosophy-text strong { font-weight: 700; }
+
+        /* ── Photo Triptych ── */
+        .triptych {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--black);
+        }
+
+        .triptych-item {
+            position: relative;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .triptych-item:nth-child(2) { margin-top: 6rem; }
+
+        .triptych-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: transform 0.7s ease, filter 0.7s ease;
+        }
+        .triptych-item:hover img {
+            transform: scale(1.06);
+            filter: grayscale(60%);
+        }
+
+        .triptych-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 2.5rem 1.8rem 1.8rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+        }
+
+        .triptych-num {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.35em;
+            color: var(--gray-500);
+            margin-bottom: 0.4rem;
+        }
+
+        .triptych-name {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: var(--white);
+            letter-spacing: 0.04em;
+        }
+
+        /* ── Stats ── */
+        .stats {
+            background: var(--white);
+            padding: 5rem 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid var(--gray-100);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .stat {
+            padding: 2.5rem 0;
+            border-top: 2px solid var(--black);
+        }
+        .stat + .stat { border-left: 1px solid var(--gray-100); padding-left: 2rem; }
+
+        .stat-value {
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--black);
+        }
+
+        .stat-label {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-top: 0.6rem;
+        }
+
+        /* ── Menu ── */
+        .menu-section {
+            background: var(--white);
+            padding: 9rem 3rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .menu-title {
+            font-size: clamp(3rem, 6vw, 6.5rem);
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -0.025em;
+        }
+        .menu-title em { font-style: italic; color: var(--gray-500); }
+
+        .menu-subtitle {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+        }
+
+        .menu-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .menu-col + .menu-col {
+            border-left: 1px solid var(--gray-100);
+            padding-left: 3.5rem;
+        }
+
+        .menu-entry {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: start;
+            padding: 2.2rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-entry::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 1px;
+            background: var(--black);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s ease;
+        }
+        .menu-entry:hover::after { transform: scaleX(1); }
+
+        .menu-entry-name {
+            font-size: 1.05rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        .menu-entry-desc {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.68rem;
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+            line-height: 1.65;
+        }
+
+        .menu-entry-price {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            padding-top: 0.1rem;
+        }
+
+        /* ── Full-bleed quote ── */
+        .cinematic {
+            position: relative;
+            height: 85vh;
+            overflow: hidden;
+        }
+
+        .cinematic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.35);
+        }
+
+        .cinematic-body {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10vw;
+        }
+
+        .cinematic-label {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+            margin-bottom: 2.5rem;
+        }
+
+        .cinematic-quote {
+            font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+            max-width: 860px;
+        }
+        .cinematic-quote em { font-style: italic; color: var(--gray-300); }
+
+        .cinematic-attr {
+            margin-top: 3.5rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+        }
+
+        /* ── Visit ── */
+        .visit {
+            background: var(--black);
+            padding: 9rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .visit-block-label {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--gray-900);
+        }
+
+        .visit-block-text {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--gray-300);
+            line-height: 2;
+        }
+        .visit-block-text strong { color: var(--white); font-weight: 400; }
+        .visit-block-text .dim {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.68rem;
+            color: var(--gray-700);
+            letter-spacing: 0.08em;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--black);
+            border-top: 1px solid var(--gray-900);
+            padding: 2.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-brand {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+        }
+
+        .footer-copy {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            color: var(--gray-900);
+        }
+
+        .footer-links { display: flex; gap: 2rem; list-style: none; }
+        .footer-links a {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gray-700);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--white); }
+
+        /* ── Reveal animation ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        /* ── Responsive ── */
+        @media (max-width: 960px) {
+            nav { padding: 1.5rem 1.5rem; }
+            .nav-links { gap: 1.5rem; }
+
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .hero-left { padding: 8rem 1.5rem 4rem; }
+
+            .philosophy { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 2rem; }
+
+            .triptych { grid-template-columns: 1fr; }
+            .triptych-item:nth-child(2) { margin-top: 0; }
+            .triptych-item { aspect-ratio: 4/3; }
+
+            .stats { grid-template-columns: 1fr 1fr; gap: 0; }
+            .stat:nth-child(3) { border-top: 1px solid var(--gray-100); }
+            .stat:nth-child(4) { border-top: 1px solid var(--gray-100); }
+            .stat + .stat { border-left: none; padding-left: 0; }
+            .stat:nth-child(even) { border-left: 1px solid var(--gray-100); padding-left: 2rem; }
+
+            .menu-section { padding: 5rem 1.5rem; }
+            .menu-cols { grid-template-columns: 1fr; }
+            .menu-col + .menu-col { border-left: none; padding-left: 0; }
+
+            .cinematic-body { padding: 0 2rem; }
+
+            .visit { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+
+            footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#" class="nav-logo">Monochrome</a>
+    <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#visit">Visit</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-left">
+        <p class="hero-eyebrow">Established · Urban · Refined</p>
+        <h1 class="hero-title">
+            Mono<br>
+            <em>chrome</em><br>
+            Cafe
+        </h1>
+        <p class="hero-body">Where silence speaks in shades of gray. A space designed for those who find beauty in restraint — and flavor in precision.</p>
+        <a href="#menu" class="hero-cta">Explore the menu</a>
+    </div>
+    <div class="hero-right">
+        <div class="hero-right-fade"></div>
+        <img src="https://picsum.photos/seed/espresso-pour-dark/800/1000" alt="Coffee pour" loading="eager">
+    </div>
+    <div class="hero-scroll">
+        <span class="hero-scroll-label">Scroll</span>
+        <div class="hero-scroll-line"></div>
+    </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span class="ticker-item">Specialty Coffee <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Single Origin Beans <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Cold Brew <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Artisan Pastries <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Minimal Space <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Maximum Flavor <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Specialty Coffee <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Single Origin Beans <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Cold Brew <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Artisan Pastries <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Minimal Space <span class="ticker-sep">·</span></span>
+        <span class="ticker-item">Maximum Flavor <span class="ticker-sep">·</span></span>
+    </div>
+</div>
+
+<!-- Philosophy -->
+<section class="philosophy reveal" id="story">
+    <div class="philosophy-label">Our Philosophy</div>
+    <p class="philosophy-text">
+        We believe a great cup of coffee requires nothing more than <strong>precision, patience,</strong> and the courage to subtract everything unnecessary.
+    </p>
+</section>
+
+<!-- Triptych -->
+<section class="triptych">
+    <div class="triptych-item reveal">
+        <img src="https://picsum.photos/seed/coffee-beans-macro/600/900" alt="Coffee beans">
+        <div class="triptych-caption">
+            <div class="triptych-num">01</div>
+            <div class="triptych-name">The Bean</div>
+        </div>
+    </div>
+    <div class="triptych-item reveal" style="transition-delay:0.15s">
+        <img src="https://picsum.photos/seed/barista-hands-pour/600/900" alt="Barista craft">
+        <div class="triptych-caption">
+            <div class="triptych-num">02</div>
+            <div class="triptych-name">The Craft</div>
+        </div>
+    </div>
+    <div class="triptych-item reveal" style="transition-delay:0.3s">
+        <img src="https://picsum.photos/seed/cafe-interior-minimal/600/900" alt="Cafe interior">
+        <div class="triptych-caption">
+            <div class="triptych-num">03</div>
+            <div class="triptych-name">The Space</div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+    <div class="stat reveal">
+        <div class="stat-value">14</div>
+        <div class="stat-label">Origin Countries</div>
+    </div>
+    <div class="stat reveal" style="transition-delay:0.1s">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Roast Profiles</div>
+    </div>
+    <div class="stat reveal" style="transition-delay:0.2s">
+        <div class="stat-value">07</div>
+        <div class="stat-label">Years Brewing</div>
+    </div>
+    <div class="stat reveal" style="transition-delay:0.3s">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Quiet Moments</div>
+    </div>
+</section>
+
+<!-- Menu -->
+<section class="menu-section" id="menu">
+    <div class="menu-header reveal">
+        <h2 class="menu-title">The <em>Menu</em></h2>
+        <span class="menu-subtitle">Curated Selection</span>
+    </div>
+    <div class="menu-cols">
+        <div class="menu-col">
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Black Espresso</div>
+                    <div class="menu-entry-desc">Single origin · Dark roast · 30ml</div>
+                </div>
+                <div class="menu-entry-price">$4</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Flat White</div>
+                    <div class="menu-entry-desc">Double ristretto · Microfoam milk · 160ml</div>
+                </div>
+                <div class="menu-entry-price">$5.50</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Pour Over</div>
+                    <div class="menu-entry-desc">Ethiopia Yirgacheffe · Light roast · 250ml</div>
+                </div>
+                <div class="menu-entry-price">$7</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Cold Brew</div>
+                    <div class="menu-entry-desc">18-hour steep · Unsweetened · 300ml</div>
+                </div>
+                <div class="menu-entry-price">$6</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Cortado</div>
+                    <div class="menu-entry-desc">Equal parts espresso and steamed milk · 90ml</div>
+                </div>
+                <div class="menu-entry-price">$5</div>
+            </div>
+        </div>
+        <div class="menu-col">
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Almond Croissant</div>
+                    <div class="menu-entry-desc">House baked · Frangipane · Toasted almonds</div>
+                </div>
+                <div class="menu-entry-price">$5</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Charcoal Toast</div>
+                    <div class="menu-entry-desc">Activated charcoal bread · Ricotta · Honey</div>
+                </div>
+                <div class="menu-entry-price">$9</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Grey Matcha Cake</div>
+                    <div class="menu-entry-desc">Ceremonial grade matcha · Black sesame</div>
+                </div>
+                <div class="menu-entry-price">$8</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Dark Chocolate Tart</div>
+                    <div class="menu-entry-desc">70% cacao · Fleur de sel · Minimal sugar</div>
+                </div>
+                <div class="menu-entry-price">$7</div>
+            </div>
+            <div class="menu-entry reveal">
+                <div>
+                    <div class="menu-entry-name">Chia Pudding</div>
+                    <div class="menu-entry-desc">Oat milk · Vanilla · Seasonal fruit</div>
+                </div>
+                <div class="menu-entry-price">$8</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cinematic Quote -->
+<section class="cinematic">
+    <img src="https://picsum.photos/seed/dark-moody-coffeeshop/1600/900" alt="Cafe atmosphere">
+    <div class="cinematic-body">
+        <p class="cinematic-label">On Simplicity</p>
+        <blockquote class="cinematic-quote">
+            "The beauty of black and white is that it <em>forces you to see</em> what is truly there."
+        </blockquote>
+        <p class="cinematic-attr">— The Monochrome Standard</p>
+    </div>
+</section>
+
+<!-- Visit -->
+<section class="visit" id="visit">
+    <div class="visit-block reveal">
+        <div class="visit-block-label">Find Us</div>
+        <div class="visit-block-text">
+            <strong>12 Grayscale Lane</strong><br>
+            Studio District<br>
+            New York, NY 10013
+        </div>
+    </div>
+    <div class="visit-block reveal" style="transition-delay:0.12s">
+        <div class="visit-block-label">Hours</div>
+        <div class="visit-block-text">
+            <span class="dim">Mon – Fri</span><br>
+            <strong>7:00 – 19:00</strong><br><br>
+            <span class="dim">Sat – Sun</span><br>
+            <strong>8:00 – 18:00</strong>
+        </div>
+    </div>
+    <div class="visit-block reveal" style="transition-delay:0.24s">
+        <div class="visit-block-label">Connect</div>
+        <div class="visit-block-text">
+            <strong>hello@monochromecafe.com</strong><br>
+            +1 (212) 555 0190<br><br>
+            <span class="dim">@monochromecafe</span><br>
+            <span class="dim">Instagram · Pinterest</span>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-brand">Monochrome Cafe · Est. 2018</div>
+    <div class="footer-copy">© 2026 Monochrome Cafe. All rights reserved.</div>
+    <ul class="footer-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Press</a></li>
+    </ul>
+</footer>
+
+<script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('in');
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hero image subtle parallax
+    const heroImg = document.querySelector('.hero-right img');
+    if (heroImg) {
+        window.addEventListener('scroll', () => {
+            const s = window.scrollY;
+            if (s < window.innerHeight) {
+                heroImg.style.transform = `scale(1.04) translateY(${s * 0.08}px)`;
+            }
+        }, { passive: true });
+    }
+</script>
+</body>
+</html>

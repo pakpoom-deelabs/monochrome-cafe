@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monochrome Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #080808;
+      --white:    #f8f8f6;
+      --gray-100: #efefed;
+      --gray-200: #e0e0de;
+      --gray-400: #aaaaaa;
+      --gray-500: #888886;
+      --gray-600: #666664;
+      --gray-700: #444442;
+      --gray-900: #1c1c1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    /* ─── HERO ────────────────────────────────────────────────────────────── */
+    .hero {
+      height: 100vh;
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 55% 45%;
+    }
+
+    .hero-left {
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5rem 5rem;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 4.8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.04;
+      color: var(--white);
+      margin-bottom: 3rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gray-500);
+    }
+
+    .hero-rule {
+      width: 36px;
+      height: 1px;
+      background: var(--gray-600);
+      margin-bottom: 2rem;
+    }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--gray-500);
+      max-width: 300px;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 1.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-light {
+      color: var(--white);
+      border: 1px solid var(--gray-700);
+    }
+
+    .btn-light:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .btn-dark {
+      color: var(--black);
+      border: 1px solid var(--gray-400);
+    }
+
+    .btn-dark:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .btn svg { transition: transform 0.3s; }
+    .btn:hover svg { transform: translateX(4px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+    }
+
+    .scroll-track {
+      width: 38px;
+      height: 1px;
+      background: var(--gray-900);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-track::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--gray-600);
+      animation: track 2.2s ease-in-out infinite;
+    }
+
+    @keyframes track { to { left: 100%; } }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(8,8,8,0.5) 0%, transparent 35%);
+    }
+
+    /* ─── PHILOSOPHY ──────────────────────────────────────────────────────── */
+    .philosophy {
+      padding: 9rem 3rem;
+      background: var(--white);
+    }
+
+    .philosophy-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 4rem;
+    }
+
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gray-100);
+      user-select: none;
+    }
+
+    .section-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 2rem;
+    }
+
+    .section-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 1.8rem;
+    }
+
+    .section-headline em { font-style: italic; }
+
+    .section-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.95;
+      color: var(--gray-600);
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .photo-pair img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      filter: grayscale(100%);
+      display: block;
+    }
+
+    /* ─── MENU ────────────────────────────────────────────────────────────── */
+    .menu-section {
+      background: var(--black);
+      padding: 9rem 3rem;
+    }
+
+    .menu-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--gray-900);
+      margin-bottom: 0;
+    }
+
+    .menu-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .menu-title em {
+      font-style: italic;
+      color: var(--gray-500);
+    }
+
+    .menu-view-all {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      text-decoration: none;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--gray-700);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .menu-view-all:hover { color: var(--white); border-color: var(--white); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .menu-card {
+      padding: 2.5rem 2rem 2.5rem;
+      border-right: 1px solid var(--gray-900);
+      border-bottom: 1px solid var(--gray-900);
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .menu-card:nth-child(3n) { border-right: none; }
+    .menu-card:nth-child(n+4) { border-bottom: none; }
+
+    .menu-card:hover { background: var(--gray-900); }
+
+    .menu-card-num {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      color: var(--gray-700);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+    }
+
+    .menu-card-desc {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .menu-card-price {
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--gray-400);
+    }
+
+    /* ─── SPACE ───────────────────────────────────────────────────────────── */
+    .space-section {
+      position: relative;
+      height: 82vh;
+      overflow: hidden;
+    }
+
+    .space-section img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+    }
+
+    .space-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(8,8,8,0.88) 0%,
+        rgba(8,8,8,0.25) 55%,
+        transparent 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 5rem 5rem;
+    }
+
+    .space-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 1.5rem;
+    }
+
+    .space-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4.5vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      max-width: 580px;
+    }
+
+    .space-headline em {
+      font-style: italic;
+      color: var(--gray-500);
+    }
+
+    /* ─── MANIFESTO BAND ──────────────────────────────────────────────────── */
+    .manifesto {
+      background: var(--black);
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+
+    .manifesto p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gray-500);
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto;
+      letter-spacing: 0.02em;
+    }
+
+    .manifesto cite {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+      margin-top: 2rem;
+    }
+
+    /* ─── VISIT ───────────────────────────────────────────────────────────── */
+    .visit-section {
+      padding: 9rem 3rem;
+      background: var(--white);
+    }
+
+    .visit-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+
+    .visit-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.15;
+      margin-bottom: 2.5rem;
+    }
+
+    .hours-list {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      font-weight: 300;
+    }
+
+    .hours-list li .day {
+      font-weight: 500;
+      color: var(--black);
+      letter-spacing: 0.02em;
+    }
+
+    .address-block {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--gray-600);
+      margin-bottom: 2.5rem;
+    }
+
+    .address-block strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      padding: 4.5rem 3rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+      margin-bottom: 3rem;
+    }
+
+    .footer-rule {
+      width: 100%;
+      max-width: 1200px;
+      height: 1px;
+      background: var(--gray-900);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--gray-900);
+    }
+
+    /* ─── SCROLL ANIMATIONS ───────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Monochrome</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Est. 2019 &nbsp;·&nbsp; Specialty Coffee &nbsp;·&nbsp; Williamsburg, NY</p>
+      <h1 class="hero-headline">
+        Where<br>
+        silence<br>
+        tastes like<br>
+        <em>coffee.</em>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">A carefully curated space where minimalism meets craft. Every detail considered, every distraction removed.</p>
+      <a href="#menu" class="btn btn-light">
+        Explore the menu
+        <svg width="16" height="8" viewBox="0 0 16 8" fill="none">
+          <path d="M0 4h13M10 1l3 3-3 3" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </a>
+      <div class="hero-scroll">
+        <div class="scroll-track"></div>
+        Scroll
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://picsum.photos/seed/darkespresso/900/1200" alt="A perfect cup">
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="story">
+    <div class="philosophy-inner">
+      <div class="section-num fade-up">01</div>
+      <div>
+        <p class="section-label fade-up delay-1">Our Philosophy</p>
+        <h2 class="section-headline fade-up delay-2">
+          Coffee is not<br>a habit. It is a<br><em>practice.</em>
+        </h2>
+        <p class="section-body fade-up delay-3">
+          We source single-origin beans from small farms, roast in small batches, and serve each cup as though it were the first — and the last — you'll ever taste. No background music. No crowds. No clutter. Just the cup in front of you, and the quiet that surrounds it.
+        </p>
+        <div class="photo-pair fade-up delay-4">
+          <img src="https://picsum.photos/seed/coffeebeans/500/500" alt="Coffee beans">
+          <img src="https://picsum.photos/seed/lattewhite/500/500" alt="Latte art">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="menu-inner">
+      <div class="menu-header">
+        <h2 class="menu-title fade-up">The <em>Menu</em></h2>
+        <a href="#" class="menu-view-all fade-up delay-2">Full menu</a>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card fade-up delay-1">
+          <p class="menu-card-num">01</p>
+          <h3 class="menu-card-name">Espresso</h3>
+          <p class="menu-card-desc">Ethiopian Yirgacheffe. 18g dose, 28-second pull. Dark clarity in a small cup.</p>
+          <p class="menu-card-price">$4.50</p>
+        </div>
+        <div class="menu-card fade-up delay-2">
+          <p class="menu-card-num">02</p>
+          <h3 class="menu-card-name">Flat White</h3>
+          <p class="menu-card-desc">Double ristretto, whole-milk microfoam. Velvet texture, bold center.</p>
+          <p class="menu-card-price">$6.00</p>
+        </div>
+        <div class="menu-card fade-up delay-3">
+          <p class="menu-card-num">03</p>
+          <h3 class="menu-card-name">Cold Brew</h3>
+          <p class="menu-card-desc">20-hour steep. Served black, over ice. Smooth, low-acid, deeply satisfying.</p>
+          <p class="menu-card-price">$7.00</p>
+        </div>
+        <div class="menu-card fade-up delay-1">
+          <p class="menu-card-num">04</p>
+          <h3 class="menu-card-name">Pour Over</h3>
+          <p class="menu-card-desc">Chemex, single cup. Rotating origin. Prepared with precision and silence.</p>
+          <p class="menu-card-price">$8.00</p>
+        </div>
+        <div class="menu-card fade-up delay-2">
+          <p class="menu-card-num">05</p>
+          <h3 class="menu-card-name">Cortado</h3>
+          <p class="menu-card-desc">Equal parts espresso and warm milk. The most honest of all coffee drinks.</p>
+          <p class="menu-card-price">$5.50</p>
+        </div>
+        <div class="menu-card fade-up delay-3">
+          <p class="menu-card-num">06</p>
+          <h3 class="menu-card-name">Filter</h3>
+          <p class="menu-card-desc">Batch brew, refreshed every 45 minutes. For those who simply need a good cup.</p>
+          <p class="menu-card-price">$4.00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section class="space-section">
+    <img src="https://picsum.photos/seed/minimalistcafe/1600/900" alt="The space">
+    <div class="space-overlay">
+      <p class="space-label fade-up">The Space</p>
+      <h2 class="space-headline fade-up delay-2">A room<br>designed for<br><em>thought.</em></h2>
+    </div>
+  </section>
+
+  <!-- MANIFESTO BAND -->
+  <div class="manifesto">
+    <p class="fade-up">
+      "The best cup of coffee is the one you didn't have to think about — because we already thought about everything."
+      <cite>— Monochrome Cafe</cite>
+    </p>
+  </div>
+
+  <!-- VISIT -->
+  <section class="visit-section" id="visit">
+    <div class="visit-inner">
+      <div>
+        <p class="section-label fade-up">Hours</p>
+        <h2 class="visit-headline fade-up delay-1">Find<br>your quiet.</h2>
+        <ul class="hours-list fade-up delay-2">
+          <li><span class="day">Monday – Friday</span><span>7:00 am – 7:00 pm</span></li>
+          <li><span class="day">Saturday</span><span>8:00 am – 8:00 pm</span></li>
+          <li><span class="day">Sunday</span><span>9:00 am – 6:00 pm</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="section-label fade-up">Location</p>
+        <h2 class="visit-headline fade-up delay-1">Come<br>as you are.</h2>
+        <p class="address-block fade-up delay-2">
+          <strong>Monochrome Cafe</strong>
+          141 North 7th Street<br>
+          Williamsburg, Brooklyn<br>
+          New York, NY 11211
+        </p>
+        <a href="#" class="btn btn-dark fade-up delay-3">
+          Get directions
+          <svg width="16" height="8" viewBox="0 0 16 8" fill="none">
+            <path d="M0 4h13M10 1l3 3-3 3" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Monochrome</div>
+    <p class="footer-tagline">Specialty Coffee &nbsp;·&nbsp; Williamsburg, NY</p>
+    <div class="footer-rule"></div>
+    <ul class="footer-links">
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">Story</a></li>
+      <li><a href="#">Visit</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2024 Monochrome Cafe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 20
+        ? '0 1px 24px rgba(0,0,0,0.07)'
+        : 'none';
+    }, { passive: true });
+  </script>
+</body>
+</html>
